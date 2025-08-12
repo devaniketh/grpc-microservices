@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package profiles;
+
+option go_package = "github.com/aniketh/grpc-microservvices/gen/go/profilepb";
+
+service ProfileService {
+    rpc CreateProfile (CreateProfileRequest) returns (CreateProfileResponse);
+    rpc GetProfile (GetProfileRequest) returns (GetProfileResponse);
+    rpc UpdateProfile (UpdateProfileRequest) returns (UpdateProfileResponse);
+}
+
+message CreateProfileRequest {
+    string user_id = 1;
+    string full_name = 2;
+    string bio = 3;
+}
+message CreateProfileResponse {
+    string user_id = 1;
+    string bool = 2;
+}
+
+
+message GetProfileRequest {
+    string user_id  =1;
+}
+message GetProfileResponse {
+    string full_name =1;
+    string bio = 2;
+    string profile_picture_url = 3;
+}
+
+
+
+message UpdateProfileRequest {
+    string user_id = 1;
+    string full_name= 2;
+    string bio = 3;
+    string profile_picture_url = 4;
+}
+message UpdateProfileResponse {
+    string user_id = 1;
+    string bool = 2;
+}
